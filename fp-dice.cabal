@@ -1,0 +1,56 @@
+cabal-version:   3.0
+name:            fp-dice
+version:         0.1.0.0
+synopsis:        Learning functional programming in Haskell through a dice probability engine
+description:     A six-rung ladder for learning functional programming: specs, stubs and property tests; the learner writes the code.
+category:        Education
+license:         MIT
+license-file:    LICENSE
+author:          Brandon Fox
+maintainer:      32090240+brandon-fox@users.noreply.github.com
+build-type:      Simple
+extra-doc-files: README.md
+
+common shared
+  ghc-options:      -Wall
+  default-language: Haskell2010
+  build-depends:    base >=4.17 && <5
+
+library
+  import:          shared
+  hs-source-dirs:  src
+  exposed-modules:
+    Dice.Todo
+    Dice.Basics
+    Dice.Combinators
+    Dice.Expr
+    Dice.Dist
+    Dice.Pretty
+    Dice.Parse
+    Dice.Eval
+    Dice.Cli
+
+executable dice
+  import:         shared
+  hs-source-dirs: app
+  main-is:        Main.hs
+  build-depends:  fp-dice
+
+test-suite spec
+  import:         shared
+  type:           exitcode-stdio-1.0
+  hs-source-dirs: test
+  main-is:        Spec.hs
+  other-modules:
+    Rungs
+    Gen
+    Rung1Spec
+    Rung2Spec
+    Rung3Spec
+    Rung4Spec
+    Rung5Spec
+    Rung6Spec
+  build-depends:
+    fp-dice,
+    hspec,
+    QuickCheck
